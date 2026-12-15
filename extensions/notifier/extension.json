@@ -1,0 +1,22 @@
+{
+  "name": "Notifier",
+  "description": "Desktop notifications when a plugin crashes or a device is connected or removed.",
+  "version": "1.0.0",
+  "author": "lemonxah",
+  "license": "MIT",
+  "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/notifier",
+  "tags": [
+    "notifications",
+    "devices",
+    "plugins"
+  ],
+  "command": [
+    "python3",
+    "main.py"
+  ],
+  "requires": [
+    "python3"
+  ],
+  "protocol": 1,
+  "permissions": []
+}

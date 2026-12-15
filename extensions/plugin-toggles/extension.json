@@ -1,0 +1,24 @@
+{
+  "name": "Plugin toggles",
+  "description": "Bypass plugins, or stop bypassing them, from the tray.",
+  "version": "1.0.0",
+  "author": "lemonxah",
+  "license": "MIT",
+  "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/plugin-toggles",
+  "tags": [
+    "tray",
+    "plugins",
+    "bypass"
+  ],
+  "command": [
+    "python3",
+    "main.py"
+  ],
+  "requires": [
+    "python3"
+  ],
+  "protocol": 1,
+  "permissions": [
+    "control"
+  ]
+}

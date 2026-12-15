@@ -1,0 +1,24 @@
+{
+  "name": "Device triggers",
+  "description": "When a device or app appears or goes away: set the default node, bypass or unbypass subgraphs, mute, or switch session.",
+  "version": "1.0.0",
+  "author": "lemonxah",
+  "license": "MIT",
+  "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/device-triggers",
+  "tags": [
+    "devices",
+    "automation",
+    "headphones"
+  ],
+  "command": [
+    "python3",
+    "main.py"
+  ],
+  "requires": [
+    "python3"
+  ],
+  "protocol": 1,
+  "permissions": [
+    "control"
+  ]
+}

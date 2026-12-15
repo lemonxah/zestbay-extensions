@@ -1,0 +1,16 @@
+{
+  "name": "Hello",
+  "description": "A starting point: a tray menu, an action, a node menu item and an event.",
+  "version": "1.0.0",
+  "author": "",
+  "license": "MIT",
+  "command": [
+    "python3",
+    "main.py"
+  ],
+  "requires": [
+    "python3"
+  ],
+  "protocol": 1,
+  "permissions": []
+}

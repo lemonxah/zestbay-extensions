@@ -1,0 +1,29 @@
+{
+  "triggers": [
+    {
+      "device": "Headphones",
+      "when": "added",
+      "default": "Headphones",
+      "unbypass": ["Headphone EQ"],
+      "bypass": ["Speaker EQ"]
+    },
+    {
+      "device": "Headphones",
+      "when": "removed",
+      "default": "Speakers",
+      "unbypass": ["Speaker EQ"],
+      "bypass": ["Headphone EQ"]
+    },
+    {
+      "device": "Discord",
+      "when": "added",
+      "at_start": false,
+      "unmute": ["Mic"]
+    },
+    {
+      "device": "USB Audio Interface",
+      "when": "added",
+      "session": "studio"
+    }
+  ]
+}

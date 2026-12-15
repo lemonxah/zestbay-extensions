@@ -1,0 +1,23 @@
+{
+  "name": "Session switcher",
+  "description": "Switch sessions from the tray, or step through them from a key.",
+  "version": "1.0.0",
+  "author": "lemonxah",
+  "license": "MIT",
+  "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/session-switcher",
+  "tags": [
+    "tray",
+    "sessions"
+  ],
+  "command": [
+    "python3",
+    "main.py"
+  ],
+  "requires": [
+    "python3"
+  ],
+  "protocol": 1,
+  "permissions": [
+    "control"
+  ]
+}

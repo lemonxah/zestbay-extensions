@@ -1,0 +1,24 @@
+{
+  "name": "Chain switcher",
+  "description": "Pick the active top-level subgraph from the tray. The others are bypassed, so audio passes through them unprocessed.",
+  "version": "1.0.0",
+  "author": "lemonxah",
+  "license": "MIT",
+  "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/chain-switcher",
+  "tags": [
+    "tray",
+    "subgraphs",
+    "presets"
+  ],
+  "command": [
+    "python3",
+    "main.py"
+  ],
+  "requires": [
+    "python3"
+  ],
+  "protocol": 1,
+  "permissions": [
+    "control"
+  ]
+}

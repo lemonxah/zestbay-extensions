@@ -1,0 +1,65 @@
+name: index
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - "extensions/**"
+      - "sdk/**"
+      - "tools/**"
+      - "tests/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: index-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check extensions
+        run: |
+          git fetch --depth=1 origin main:refs/remotes/origin/main || true
+          if git cat-file -e origin/main:index.json 2>/dev/null; then
+            git show origin/main:index.json > "$RUNNER_TEMP/previous.json"
+          else
+            echo '{"format":1,"base":"","extensions":[]}' > "$RUNNER_TEMP/previous.json"
+          fi
+          python3 tools/build_index.py check --previous "$RUNNER_TEMP/previous.json"
+      - name: Test
+        run: python3 -m unittest discover -s tests -v
+
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Build index.json
+        run: python3 tools/build_index.py build --ref "$GITHUB_SHA"
+      - name: Commit index.json
+        run: |
+          if git diff --quiet -- index.json; then
+            echo "index.json is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "Update index.json"
+          git push
