@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/ee4f81e3a48b49681ac1488e3e49b258fb3071f5/extensions",
+  "extensions": [
+    {
+      "id": "chain-switcher",
+      "name": "Chain switcher",
+      "description": "Pick the active top-level subgraph from the tray. The others are bypassed, so audio passes through them unprocessed.",
+      "version": "1.0.0",
+      "author": "lemonxah",
+      "license": "MIT",
+      "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/chain-switcher",
+      "protocol": 1,
+      "permissions": [
+        "control"
+      ],
+      "requires": [
+        "python3"
+      ],
+      "tags": [
+        "tray",
+        "subgraphs",
+        "presets"
+      ],
+      "files": [
+        {
+          "path": "extension.json",
+          "sha256": "e33220c73c095b3911ce4408e431e5f32c9b58c4a1bab1349419abdad5f2236a",
+          "size": 533
+        },
+        {
+          "path": "main.py",
+          "sha256": "5b041d55fbbc2a08a3baebd4025189c39fca8f31dfa6c30afba3c4cffafb6a09",
+          "size": 2190
+        },
+        {
+          "path": "zestbay_ext.py",
+          "sha256": "2146985f1ecb4d2b5f7388882c31fe9fb7218ec9f29160079e39ff4d3ef58e4d",
+          "size": 13023
+        }
+      ],
+      "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/ee4f81e3a48b49681ac1488e3e49b258fb3071f5/extensions"
+    },
+    {
+      "id": "device-triggers",
+      "name": "Device triggers",
+      "description": "When a device or app appears or goes away: set the default node, bypass or unbypass subgraphs, mute, or switch session.",
+      "version": "1.0.0",
+      "author": "lemonxah",
+      "license": "MIT",
+      "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/device-triggers",
+      "protocol": 1,
+      "permissions": [
+        "control"
+      ],
+      "requires": [
+        "python3"
+      ],
+      "tags": [
+        "devices",
+        "automation",
+        "headphones"
+      ],
+      "files": [
+        {
+          "path": "extension.json",
+          "sha256": "8bcddd5479075b035e6147931a1169a6019c93b7f6e8ff36fa2ddb4d66f9469a",
+          "size": 545
+        },
+        {
+          "path": "main.py",
+          "sha256": "742f95165412ebc5a41a382d683fdb06963877a491c90212ad8e44ba2de32e59",
+          "size": 4183
+        },
+        {
+          "path": "triggers.example.json",
+          "sha256": "f9fe1b1a4e8bdf8fc281fcfc139d212dc12d2fada2a6fe6fa659007353f1ef29",
+          "size": 564
+        },
+        {
+          "path": "zestbay_ext.py",
+          "sha256": "2146985f1ecb4d2b5f7388882c31fe9fb7218ec9f29160079e39ff4d3ef58e4d",
+          "size": 13023
+        }
+      ],
+      "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/ee4f81e3a48b49681ac1488e3e49b258fb3071f5/extensions"
+    },
+    {
+      "id": "notifier",
+      "name": "Notifier",
+      "description": "Desktop notifications when a plugin crashes or a device is connected or removed.",
+      "version": "1.0.0",
+      "author": "lemonxah",
+      "license": "MIT",
+      "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/notifier",
+      "protocol": 1,
+      "permissions": [],
+      "requires": [
+        "python3"
+      ],
+      "tags": [
+        "notifications",
+        "devices",
+        "plugins"
+      ],
+      "files": [
+        {
+          "path": "extension.json",
+          "sha256": "4d40dfb50bcf1908d7bc926731d73a0b673aa213a7787edcb8adbff293c21c48",
+          "size": 475
+        },
+        {
+          "path": "main.py",
+          "sha256": "e7647f918e2666765dccc2de4ffc56cce06c6422127386388d21cd41812e4f63",
+          "size": 2052
+        },
+        {
+          "path": "zestbay_ext.py",
+          "sha256": "2146985f1ecb4d2b5f7388882c31fe9fb7218ec9f29160079e39ff4d3ef58e4d",
+          "size": 13023
+        }
+      ],
+      "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/ee4f81e3a48b49681ac1488e3e49b258fb3071f5/extensions"
+    },
+    {
+      "id": "plugin-toggles",
+      "name": "Plugin toggles",
+      "description": "Bypass plugins, or stop bypassing them, from the tray.",
+      "version": "1.0.0",
+      "author": "lemonxah",
+      "license": "MIT",
+      "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/plugin-toggles",
+      "protocol": 1,
+      "permissions": [
+        "control"
+      ],
+      "requires": [
+        "python3"
+      ],
+      "tags": [
+        "tray",
+        "plugins",
+        "bypass"
+      ],
+      "files": [
+        {
+          "path": "extension.json",
+          "sha256": "0218ec6f86b7f4786fedcd630866c3fd0c93939d34da79d47fc15a306a4b1693",
+          "size": 468
+        },
+        {
+          "path": "main.py",
+          "sha256": "0a267cd88a362698549916f04441875015355c19353536c7fbef5a183968eb6f",
+          "size": 1635
+        },
+        {
+          "path": "zestbay_ext.py",
+          "sha256": "2146985f1ecb4d2b5f7388882c31fe9fb7218ec9f29160079e39ff4d3ef58e4d",
+          "size": 13023
+        }
+      ],
+      "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/ee4f81e3a48b49681ac1488e3e49b258fb3071f5/extensions"
+    },
+    {
+      "id": "session-switcher",
+      "name": "Session switcher",
+      "description": "Switch sessions from the tray, or step through them from a key.",
+      "version": "1.0.0",
+      "author": "lemonxah",
+      "license": "MIT",
+      "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/session-switcher",
+      "protocol": 1,
+      "permissions": [
+        "control"
+      ],
+      "requires": [
+        "python3"
+      ],
+      "tags": [
+        "tray",
+        "sessions"
+      ],
+      "files": [
+        {
+          "path": "extension.json",
+          "sha256": "99257cd056bb91b43c2c08ea3ee72abdf69ea7ec27fcd87d10dbc17e0f5d8c4f",
+          "size": 468
+        },
+        {
+          "path": "main.py",
+          "sha256": "ea38d233d2e1f89b771749fb55f412bfb317c00e3baa52a4b3e5e2b8ca85f24c",
+          "size": 1418
+        },
+        {
+          "path": "zestbay_ext.py",
+          "sha256": "2146985f1ecb4d2b5f7388882c31fe9fb7218ec9f29160079e39ff4d3ef58e4d",
+          "size": 13023
+        }
+      ],
+      "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/ee4f81e3a48b49681ac1488e3e49b258fb3071f5/extensions"
+    }
+  ]
+}
