@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/ee4f81e3a48b49681ac1488e3e49b258fb3071f5/extensions",
+  "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/a33b925c5ea036f79f233920e0d610edf1a61b9f/extensions",
   "extensions": [
     {
       "id": "chain-switcher",
       "name": "Chain switcher",
-      "description": "Pick the active top-level subgraph from the tray. The others are bypassed, so audio passes through them unprocessed.",
-      "version": "1.0.0",
+      "description": "Pick the active top-level subgraph from the tray; the others are bypassed. Groups mode instead treats each top-level subgraph as a group you turn on or off, with one choice picked from the subgraphs inside it.",
+      "version": "1.1.0",
       "author": "lemonxah",
       "license": "MIT",
       "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/chain-switcher",
@@ -20,18 +20,19 @@
       "tags": [
         "tray",
         "subgraphs",
-        "presets"
+        "presets",
+        "groups"
       ],
       "files": [
         {
           "path": "extension.json",
-          "sha256": "e33220c73c095b3911ce4408e431e5f32c9b58c4a1bab1349419abdad5f2236a",
-          "size": 533
+          "sha256": "d9599e64f5d9452ddb355eae373fe9c474efbe542ed284ae9749c89c44ac9ae7",
+          "size": 640
         },
         {
           "path": "main.py",
-          "sha256": "5b041d55fbbc2a08a3baebd4025189c39fca8f31dfa6c30afba3c4cffafb6a09",
-          "size": 2190
+          "sha256": "91fe87de18821b5b098d9e564f09721249dde88bee2b216e37044ece37e2a136",
+          "size": 6902
         },
         {
           "path": "zestbay_ext.py",
@@ -39,7 +40,7 @@
           "size": 13023
         }
       ],
-      "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/ee4f81e3a48b49681ac1488e3e49b258fb3071f5/extensions"
+      "base": "https://raw.githubusercontent.com/lemonxah/zestbay-extensions/a33b925c5ea036f79f233920e0d610edf1a61b9f/extensions"
     },
     {
       "id": "device-triggers",
