@@ -1,8 +1,8 @@
 # ZestBay extensions
 
 Extensions for [ZestBay](https://github.com/lemonxah/zestbay). ZestBay lists
-everything in this repository in **Preferences › Extensions › Browse
-extensions**, where you can search, install, update and uninstall them.
+everything in this repository in its **Extensions** window (menu ☰ ›
+**Extensions…**), where you can search, install, update and uninstall them.
 
 From a terminal:
 
@@ -13,8 +13,8 @@ zbctl ext enable chain-switcher
 zbctl ext uninstall chain-switcher
 ```
 
-An installed extension stays off until you switch it on in Preferences or with
-`zbctl ext enable`.
+An installed extension stays off until you switch it on in the Extensions window or
+with `zbctl ext enable`.
 
 Extensions are programs. They run as you, outside ZestBay, and talk to it over
 its control socket. Each one is reviewed before it is merged, but read what an
@@ -55,15 +55,15 @@ the version goes up.
 ### Try it while you write it
 
 Copy or link the folder into `~/.config/zestbay/extensions/` and switch it on
-in Preferences, or run it yourself while ZestBay is open:
+in the Extensions window, or run it yourself while ZestBay is open:
 
 ```sh
 cd extensions/<your-id>
 python3 main.py
 ```
 
-Run by hand, it connects to the running ZestBay and shows up in Preferences as
-"running outside ZestBay". `zbctl watch` prints the events ZestBay sends.
+Run by hand, it connects to the running ZestBay and shows up in the Extensions window
+as "running outside ZestBay". `zbctl watch` prints the events ZestBay sends.
 
 ### extension.json
 
