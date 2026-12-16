@@ -9,8 +9,12 @@ From a terminal:
 ```sh
 zbctl ext search tray
 zbctl ext install chain-switcher
+zbctl ext enable chain-switcher
 zbctl ext uninstall chain-switcher
 ```
+
+An installed extension stays off until you switch it on in Preferences or with
+`zbctl ext enable`.
 
 Extensions are programs. They run as you, outside ZestBay, and talk to it over
 its control socket. Each one is reviewed before it is merged, but read what an
