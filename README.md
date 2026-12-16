@@ -25,7 +25,7 @@ do anything `zbctl` can.
 
 | Extension | What it does |
 |---|---|
-| [Chain switcher](extensions/chain-switcher) | Pick the active top-level subgraph from the tray; the others are bypassed |
+| [Chain switcher](extensions/chain-switcher) | Pick the active top-level subgraph from the tray; the others are bypassed. Groups mode: turn each top-level subgraph on or off and pick one subgraph inside it |
 | [Session switcher](extensions/session-switcher) | Switch sessions from the tray, or step through them from a key |
 | [Plugin toggles](extensions/plugin-toggles) | Bypass plugins, or stop bypassing them, from the tray |
 | [Device triggers](extensions/device-triggers) | When a device or app appears or goes away: set the default node, bypass subgraphs, mute, or switch session |

@@ -192,6 +192,60 @@ class ChainSwitcherTest(unittest.TestCase):
         self.assertTrue(all(s["bypassed"] for s in subs[:3]))
         self.assertEqual(fz.close(), 0)
 
+    def test_groups_mode(self):
+        subs = [
+            {"id": "ga", "name": "Listen", "parent": None, "bypassed": False},
+            {"id": "a0", "name": "Comp", "parent": "Listen", "bypassed": False},
+            {"id": "a1", "name": "Clean", "parent": "Listen", "bypassed": False},
+            {"id": "gb", "name": "Input", "parent": None, "bypassed": False},
+            {"id": "b0", "name": "Denoise", "parent": "Input", "bypassed": True},
+            {"id": "gc", "name": "Output", "parent": None, "bypassed": False},
+        ]
+        state = {s["id"]: s for s in subs}
+
+        def bypass(r):
+            state[r["subgraph"]]["bypassed"] = r["state"] == "on"
+            return {}
+
+        handlers = {"subgraphs": lambda r: [dict(s) for s in subs], "subgraph-bypass": bypass}
+        fz = Fake(ext_dir("chain-switcher"), handlers, "chain-switcher")
+        menu = fz.menu()
+        self.assertEqual(menu[-1], {"id": "mode-groups", "label": "Groups mode", "kind": "check", "checked": False, "enabled": True})
+        fz.send({"event": "menu-item", "item": "mode-groups"})
+        menu = fz.menu()
+        with open(os.path.join(fz.data, "settings.json")) as f:
+            self.assertEqual(json.load(f), {"groups": True})
+        self.assertEqual([i["label"] for i in menu[:3]], ["Listen: Mixed", "Input: None", "Output"])
+        self.assertEqual(menu[2]["kind"], "check")
+        self.assertEqual([i.get("label") for i in menu[0]["items"]], ["Enabled", None, "None", "Comp", "Clean"])
+        actions = [r for r in fz.log if r["cmd"] == "extension-actions"][-1]["actions"]
+        self.assertEqual([a["id"] for a in actions], ["group-on:ga", "group-next:ga", "group-previous:ga", "group-on:gb", "group-next:gb", "group-previous:gb", "group-on:gc"])
+        self.assertEqual([r["items"][0]["id"] for r in fz.log if r["cmd"] == "extension-node-menu"][-1], "select")
+        fz.send({"event": "menu-item", "item": "group-pick:a0"})
+        menu = fz.menu()
+        self.assertEqual((state["a0"]["bypassed"], state["a1"]["bypassed"]), (False, True))
+        self.assertEqual(menu[0]["label"], "Listen: Comp")
+        fz.send({"event": "menu-item", "item": "group-on:ga"})
+        menu = fz.menu()
+        self.assertTrue(state["ga"]["bypassed"])
+        self.assertEqual((state["a0"]["bypassed"], state["a1"]["bypassed"]), (False, True))
+        self.assertEqual(menu[0]["label"], "Listen: Comp (off)")
+        fz.send({"event": "action", "action": "group-next:ga"})
+        fz.menu()
+        self.assertEqual((state["a0"]["bypassed"], state["a1"]["bypassed"]), (True, False))
+        fz.send({"event": "menu-item", "item": "group-none:ga"})
+        fz.menu()
+        self.assertTrue(state["a0"]["bypassed"] and state["a1"]["bypassed"])
+        fz.send({"event": "node-menu-item", "item": "select", "kind": "subgraph", "subgraph": {"id": "b0", "parent": "Input"}})
+        menu = fz.menu()
+        self.assertFalse(state["b0"]["bypassed"])
+        self.assertEqual(menu[1]["label"], "Input: Denoise")
+        fz.send({"event": "action", "action": "group-on:gc"})
+        fz.menu()
+        self.assertTrue(state["gc"]["bypassed"])
+        self.assertFalse(state["gb"]["bypassed"])
+        self.assertEqual(fz.close(), 0)
+
 
 class SessionSwitcherTest(unittest.TestCase):
     def test_switches_sessions(self):

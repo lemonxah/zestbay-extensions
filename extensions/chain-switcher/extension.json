@@ -1,14 +1,15 @@
 {
   "name": "Chain switcher",
-  "description": "Pick the active top-level subgraph from the tray. The others are bypassed, so audio passes through them unprocessed.",
-  "version": "1.0.0",
+  "description": "Pick the active top-level subgraph from the tray; the others are bypassed. Groups mode instead treats each top-level subgraph as a group you turn on or off, with one choice picked from the subgraphs inside it.",
+  "version": "1.1.0",
   "author": "lemonxah",
   "license": "MIT",
   "homepage": "https://github.com/lemonxah/zestbay-extensions/tree/main/extensions/chain-switcher",
   "tags": [
     "tray",
     "subgraphs",
-    "presets"
+    "presets",
+    "groups"
   ],
   "command": [
     "python3",
