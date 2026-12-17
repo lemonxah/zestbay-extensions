@@ -214,7 +214,7 @@ class ChainSwitcherTest(unittest.TestCase):
         fz.send({"event": "menu-item", "item": "mode-groups"})
         menu = fz.menu()
         with open(os.path.join(fz.data, "settings.json")) as f:
-            self.assertEqual(json.load(f), {"groups": True})
+            self.assertEqual(json.load(f), {"groups": True, "inactive": "bypass"})
         self.assertEqual([i["label"] for i in menu[:3]], ["Listen: Mixed", "Input: None", "Output"])
         self.assertEqual(menu[2]["kind"], "check")
         self.assertEqual([i.get("label") for i in menu[0]["items"]], ["Enabled", None, "None", "Comp", "Clean"])
@@ -246,6 +246,64 @@ class ChainSwitcherTest(unittest.TestCase):
         self.assertFalse(state["gb"]["bypassed"])
         self.assertEqual(fz.close(), 0)
 
+
+    def test_inactive_chains_can_be_switched_off(self):
+        subs = [
+            {"id": "ga", "name": "Listen", "parent": None, "bypassed": False, "off": False},
+            {"id": "a0", "name": "Comp", "parent": "Listen", "bypassed": False, "off": False},
+            {"id": "a1", "name": "Clean", "parent": "Listen", "bypassed": True, "off": False},
+            {"id": "a2", "name": "Deep", "parent": "Clean", "bypassed": True, "off": False},
+            {"id": "gb", "name": "Input", "parent": None, "bypassed": False, "off": False},
+        ]
+        state = {s["id"]: s for s in subs}
+
+        def setter(name):
+            def handle(r):
+                state[r["subgraph"]][name] = r["state"] == "on"
+                return {}
+            return handle
+
+        handlers = {"subgraphs": lambda r: [dict(s) for s in subs], "subgraph-bypass": setter("bypassed"), "subgraph-off": setter("off")}
+        fz = Fake(ext_dir("chain-switcher"), handlers, "chain-switcher")
+        menu = fz.menu()
+        self.assertEqual(menu[-1]["label"], "Inactive chains")
+        self.assertEqual([i["checked"] for i in menu[-1]["items"]], [True, False])
+        fz.send({"event": "menu-item", "item": "mode-groups"})
+        fz.menu()
+        fz.send({"event": "menu-item", "item": "inactive:off"})
+        menu = fz.menu()
+        with open(os.path.join(fz.data, "settings.json")) as f:
+            self.assertEqual(json.load(f), {"groups": True, "inactive": "off"})
+        self.assertEqual({k: (s["bypassed"], s["off"]) for k, s in state.items()},
+                         {"ga": (False, False), "a0": (False, False), "a1": (False, True), "a2": (True, False), "gb": (False, False)})
+        self.assertEqual(menu[0]["label"], "Listen: Comp")
+        self.assertEqual([i["checked"] for i in menu[-1]["items"]], [False, True])
+        fz.send({"event": "menu-item", "item": "group-pick:a1"})
+        fz.menu()
+        self.assertEqual((state["a0"]["off"], state["a1"]["off"]), (True, False))
+        self.assertFalse(state["a0"]["bypassed"] or state["a1"]["bypassed"])
+        fz.send({"event": "menu-item", "item": "group-on:gb"})
+        menu = fz.menu()
+        self.assertTrue(state["gb"]["off"] and not state["gb"]["bypassed"])
+        self.assertEqual((menu[1]["label"], menu[1]["checked"]), ("Input", False))
+        fz.send({"event": "menu-item", "item": "inactive:bypass"})
+        fz.menu()
+        self.assertEqual({k: (s["bypassed"], s["off"]) for k, s in state.items()},
+                         {"ga": (False, False), "a0": (True, False), "a1": (False, False), "a2": (True, False), "gb": (True, False)})
+        self.assertEqual(fz.close(), 0)
+
+    def test_off_is_not_offered_by_an_older_zestbay(self):
+        subs = [{"id": "sg-a", "name": "Music", "parent": None, "bypassed": False}]
+        fz = Fake(ext_dir("chain-switcher"), {"subgraphs": lambda r: [dict(s) for s in subs]}, "chain-switcher")
+        menu = fz.menu()
+        self.assertEqual(menu[-1]["id"], "mode-groups")
+        fz.send({"event": "menu-item", "item": "inactive:off"})
+        fz.send({"event": "menu-item", "item": "mode-groups"})
+        fz.menu()
+        self.assertFalse(any(r["cmd"] == "subgraph-off" for r in fz.log))
+        with open(os.path.join(fz.data, "settings.json")) as f:
+            self.assertEqual(json.load(f), {"groups": True, "inactive": "bypass"})
+        self.assertEqual(fz.close(), 0)
 
 class SessionSwitcherTest(unittest.TestCase):
     def test_switches_sessions(self):

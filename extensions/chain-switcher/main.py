@@ -11,26 +11,53 @@ GROUP_NONE = "group-none:"
 GROUP_PICK = "group-pick:"
 GROUP_NEXT = "group-next:"
 GROUP_PREVIOUS = "group-previous:"
+INACTIVE = "inactive:"
 
 ext = Extension("chain-switcher")
 subgraphs = []
 chains = []
-settings = {"groups": False}
+settings = {"groups": False, "inactive": "bypass"}
 
-CHAIN_ACTIONS = [
-    ("next", "Switch to the next chain"),
-    ("previous", "Switch to the previous chain"),
-    ("off", "Bypass every chain"),
-]
+
+def chain_actions():
+    last = "Switch every chain off" if silences() else "Bypass every chain"
+    return [
+        ("next", "Switch to the next chain"),
+        ("previous", "Switch to the previous chain"),
+        ("off", last),
+    ]
 
 
 def load_settings():
     data = ext.load_json("settings.json", {})
-    settings["groups"] = isinstance(data, dict) and bool(data.get("groups"))
+    if not isinstance(data, dict):
+        data = {}
+    settings["groups"] = bool(data.get("groups"))
+    settings["inactive"] = "off" if data.get("inactive") == "off" else "bypass"
+
+
+def save_settings():
+    ext.save_json(dict(settings))
 
 
 def groups_mode():
     return settings["groups"]
+
+
+def can_silence():
+    return bool(subgraphs) and all("off" in s for s in subgraphs)
+
+
+def silences():
+    return settings["inactive"] == "off" and can_silence()
+
+
+def flag():
+    return "off" if silences() else "bypassed"
+
+
+def inactive(subgraph):
+    return bool(subgraph.get(flag()))
 
 
 def load():
@@ -52,20 +79,27 @@ def choices(group):
 
 
 def selected(items):
-    on = [c["id"] for c in items if not c.get("bypassed")]
+    on = [c["id"] for c in items if not inactive(c)]
     if not on:
         return OFF
     return on[0] if len(on) == 1 else None
 
 
-def set_bypass(subgraph, bypass):
-    if bool(subgraph.get("bypassed")) != bypass:
-        ext.call("subgraph-bypass", subgraph=subgraph["id"], state="on" if bypass else "off")
+def set_flag(subgraph, name, on):
+    if bool(subgraph.get(name)) != on:
+        cmd = "subgraph-off" if name == "off" else "subgraph-bypass"
+        ext.call(cmd, subgraph=subgraph["id"], state="on" if on else "off")
+        subgraph[name] = on
+
+
+def set_inactive(subgraph, on):
+    set_flag(subgraph, flag(), on)
 
 
 def chain_menu():
     current = selected(chains)
-    items = [radio(OFF, "None (all bypassed)", "chain", current == OFF)]
+    none = "None (all off)" if silences() else "None (all bypassed)"
+    items = [radio(OFF, none, "chain", current == OFF)]
     items += [radio(CHAIN + c["id"], c["name"], "chain", current == c["id"]) for c in chains]
     items += [separator(), item("next", "Next chain"), item("previous", "Previous chain")]
     return items
@@ -80,13 +114,13 @@ def group_label(group, picks):
     else:
         name = find(current)["name"]
     label = "{}: {}".format(group["name"], name)
-    return label + " (off)" if group.get("bypassed") else label
+    return label + " (off)" if inactive(group) else label
 
 
 def group_menu():
     items = []
     for group in chains:
-        enabled = not group.get("bypassed")
+        enabled = not inactive(group)
         picks = choices(group)
         if not picks:
             items.append(check(GROUP_ON + group["id"], group["name"], enabled))
@@ -117,10 +151,18 @@ def node_menu():
         ext.node_menu([{"id": "activate", "label": "Make this the active chain", "nodes": ["subgraph"]}])
 
 
+def inactive_menu():
+    off = silences()
+    return submenu("Inactive chains", [
+        radio(INACTIVE + "bypass", "Bypass: the dry sound passes through", "inactive", not off),
+        radio(INACTIVE + "off", "Off: silent, and the plugins stop", "inactive", off),
+    ])
+
+
 def refresh():
     load()
     node_menu()
-    ext.actions(group_actions() if groups_mode() else CHAIN_ACTIONS)
+    ext.actions(group_actions() if groups_mode() else chain_actions())
     if not chains:
         items = [text("No subgraphs yet")]
     elif groups_mode():
@@ -128,12 +170,14 @@ def refresh():
     else:
         items = chain_menu()
     items += [separator(), check(MODE, "Groups mode", groups_mode())]
+    if can_silence():
+        items.append(inactive_menu())
     ext.menu(items)
 
 
 def choose(chain_id):
     for c in chains:
-        set_bypass(c, c["id"] != chain_id)
+        set_inactive(c, c["id"] != chain_id)
     refresh()
 
 
@@ -147,7 +191,7 @@ def step(by):
 
 def pick(group, choice_id):
     for c in choices(group):
-        set_bypass(c, c["id"] != choice_id)
+        set_inactive(c, c["id"] != choice_id)
     refresh()
 
 
@@ -169,7 +213,7 @@ def toggle_group(group_id):
     load()
     group = find(group_id)
     if group is not None and group.get("parent") is None:
-        set_bypass(group, not group.get("bypassed"))
+        set_inactive(group, not inactive(group))
     refresh()
 
 
@@ -189,7 +233,28 @@ def on_subgraph(_event):
 @ext.on_menu(MODE)
 def on_mode(_event):
     settings["groups"] = not settings["groups"]
-    ext.save_json({"groups": settings["groups"]})
+    save_settings()
+    refresh()
+
+
+@ext.on_menu(prefix=INACTIVE)
+def on_inactive(event):
+    want = event["item"][len(INACTIVE):]
+    if want not in ("bypass", "off"):
+        return
+    load()
+    if want == "off" and not can_silence():
+        return
+    old = flag()
+    settings["inactive"] = want
+    save_settings()
+    new = flag()
+    if old != new:
+        names = {c["name"] for c in chains}
+        for s in [s for s in subgraphs if s.get("parent") is None or s.get("parent") in names]:
+            was = bool(s.get(old))
+            set_flag(s, new, was)
+            set_flag(s, old, False)
     refresh()
 
 
@@ -268,7 +333,7 @@ def start():
     refresh()
 
 
-ext.actions(CHAIN_ACTIONS)
+ext.actions(chain_actions())
 node_menu()
 
 if __name__ == "__main__":
